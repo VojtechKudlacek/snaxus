@@ -56,8 +56,30 @@ function VoteBar({
   );
 }
 
+function LeaderboardSkeleton() {
+  return (
+    <div className="flex flex-col gap-3 px-4 py-4">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <div
+          // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton
+          key={i}
+          className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm animate-skeleton"
+        >
+          <div className="w-6 h-4 bg-gray-200 rounded" />
+          <div className="h-12 w-12 rounded-lg bg-gray-200 shrink-0" />
+          <div className="flex flex-1 flex-col gap-2 min-w-0">
+            <div className="h-4 bg-gray-200 rounded w-3/4" />
+            <div className="h-2 bg-gray-200 rounded-full w-full" />
+            <div className="h-3 bg-gray-200 rounded w-1/2" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Leaderboard() {
-  const { scores, refetch } = useLeaderboard();
+  const { scores, loading, refetch } = useLeaderboard();
   const { resetVotes, votes } = useVotes();
   const user = useAtomValue(userAtom);
 
@@ -67,6 +89,10 @@ export function Leaderboard() {
     await resetVotes();
     await refetch();
   };
+
+  if (loading) {
+    return <LeaderboardSkeleton />;
+  }
 
   return (
     <div className="flex flex-col gap-3 px-4 py-4">
@@ -82,7 +108,7 @@ export function Leaderboard() {
       {scores.map((snack, index) => (
         <div
           key={snack.id}
-          className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm"
+          className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
         >
           <span className="w-6 text-center text-sm font-bold text-gray-400">
             {index + 1}

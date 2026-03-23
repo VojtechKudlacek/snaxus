@@ -84,8 +84,49 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100dvh;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: oklch(0.96 0 0);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+button,
+a,
+[role="button"] {
+  transition-property: color, background-color, border-color, opacity,
+    box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+::selection {
+  background-color: oklch(0.88 0.05 250);
+  color: oklch(0.2 0 0);
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
 }

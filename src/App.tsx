@@ -3,6 +3,7 @@ import { CardStack } from "@/components/CardStack";
 import { Layout } from "@/components/Layout";
 import { Leaderboard } from "@/components/Leaderboard";
 import { useAuth } from "@/hooks/useAuth";
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 
 type View = "cards" | "leaderboard";
@@ -26,7 +27,18 @@ export function App() {
 
   return (
     <Layout headerLeft={headerLeft} headerRight={toggleButton}>
-      {view === "cards" ? <CardStack /> : <Leaderboard />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={view}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          className="flex-1 flex flex-col"
+        >
+          {view === "cards" ? <CardStack /> : <Leaderboard />}
+        </motion.div>
+      </AnimatePresence>
     </Layout>
   );
 }
