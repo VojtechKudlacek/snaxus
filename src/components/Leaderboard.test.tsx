@@ -1,17 +1,25 @@
 import { snacks } from "@/data/snacks";
-import { votesAtom } from "@/store/snackStore";
-import { act, render, screen } from "@testing-library/react";
+import { userAtom, votesAtom } from "@/store/snackStore";
+import type { User } from "@supabase/supabase-js";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Provider, createStore } from "jotai";
 import { describe, expect, it, vi } from "vitest";
 import { Leaderboard } from "./Leaderboard";
+
+const mockDelete = vi.fn(() => ({
+  eq: vi.fn(() => Promise.resolve({ error: null })),
+}));
 
 vi.mock("@/lib/supabase", () => ({
   supabase: {
     from: vi.fn(() => ({
       select: vi.fn(() => Promise.resolve({ data: [], error: null })),
+      delete: mockDelete,
     })),
   },
 }));
+
+const fakeUser = { id: "user-1", email: "test@dnanexus.com" } as User;
 
 function renderWithStore(store = createStore()) {
   return render(
@@ -70,5 +78,46 @@ describe("Leaderboard", () => {
     await act(async () => {});
 
     expect(screen.getAllByLabelText("vote bar").length).toBeGreaterThan(0);
+  });
+
+  it("does not show reset button when user is not logged in", async () => {
+    const store = createStore();
+    store.set(votesAtom, { [snacks[0].id]: "like" });
+    renderWithStore(store);
+    await act(async () => {});
+
+    expect(screen.queryByText("Reset my votes")).not.toBeInTheDocument();
+  });
+
+  it("does not show reset button when user is logged in but has no votes", async () => {
+    const store = createStore();
+    store.set(userAtom, fakeUser);
+    renderWithStore(store);
+    await act(async () => {});
+
+    expect(screen.queryByText("Reset my votes")).not.toBeInTheDocument();
+  });
+
+  it("shows reset button when user is logged in and has votes", async () => {
+    const store = createStore();
+    store.set(userAtom, fakeUser);
+    store.set(votesAtom, { [snacks[0].id]: "like" });
+    renderWithStore(store);
+    await act(async () => {});
+
+    expect(screen.getByText("Reset my votes")).toBeInTheDocument();
+  });
+
+  it("clears votes when reset button is clicked", async () => {
+    const store = createStore();
+    store.set(userAtom, fakeUser);
+    store.set(votesAtom, { [snacks[0].id]: "like" });
+    renderWithStore(store);
+    await act(async () => {});
+
+    fireEvent.click(screen.getByText("Reset my votes"));
+    await act(async () => {});
+
+    expect(store.get(votesAtom)).toEqual({});
   });
 });

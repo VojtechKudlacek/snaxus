@@ -1,7 +1,7 @@
 import type { VoteDirection } from "@/components/SwipeCard";
 import { supabase } from "@/lib/supabase";
 import { userAtom, votesAtom } from "@/store/snackStore";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useState } from "react";
 
 const ALLOWED_EMAILS = ["vkudlacek98@gmail.com"];
@@ -15,7 +15,7 @@ export type VoteError = "not_logged_in" | "not_allowed" | "submit_failed";
 
 export function useVotes() {
   const user = useAtomValue(userAtom);
-  const setVotes = useSetAtom(votesAtom);
+  const [votes, setVotes] = useAtom(votesAtom);
   const [voteError, setVoteError] = useState<VoteError | null>(null);
 
   const submitVote = async (
@@ -60,5 +60,25 @@ export function useVotes() {
     return true;
   };
 
-  return { submitVote, voteError };
+  const resetVotes = async (): Promise<boolean> => {
+    if (!user) return false;
+
+    const prev = votes;
+    setVotes({});
+
+    const { error } = await supabase
+      .from("votes")
+      .delete()
+      .eq("user_id", user.id);
+
+    if (error) {
+      setVotes(prev);
+      setVoteError("submit_failed");
+      return false;
+    }
+
+    return true;
+  };
+
+  return { submitVote, resetVotes, voteError, votes };
 }

@@ -1,4 +1,7 @@
 import { useLeaderboard } from "@/hooks/useLeaderboard";
+import { useVotes } from "@/hooks/useVotes";
+import { userAtom } from "@/store/snackStore";
+import { useAtomValue } from "jotai";
 
 function VoteBar({
   likes,
@@ -54,10 +57,28 @@ function VoteBar({
 }
 
 export function Leaderboard() {
-  const { scores } = useLeaderboard();
+  const { scores, refetch } = useLeaderboard();
+  const { resetVotes, votes } = useVotes();
+  const user = useAtomValue(userAtom);
+
+  const hasVoted = user !== null && Object.keys(votes).length > 0;
+
+  const handleReset = async () => {
+    await resetVotes();
+    await refetch();
+  };
 
   return (
     <div className="flex flex-col gap-3 px-4 py-4">
+      {hasVoted && (
+        <button
+          type="button"
+          onClick={handleReset}
+          className="self-end rounded-lg bg-red-100 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-200 active:bg-red-300"
+        >
+          Reset my votes
+        </button>
+      )}
       {scores.map((snack, index) => (
         <div
           key={snack.id}
