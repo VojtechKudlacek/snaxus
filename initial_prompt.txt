@@ -1,0 +1,27 @@
+I want to make an app for voting on snacks. It will be like tinder with snack pictures. Swiping left for "not liking", swiping right for "liking" and swiping up for neutral relationship. Besides swiping there will be 3 buttons at the bottom just like in tinder. Left one will be cross, right one green heart and middle one a ghost question mark. When clicking on the button, the swipe animation will happen. When you exhaust the list, it will show an empty screen saying that you voted on everything and to come to check back later if there's new options added. Top right will be round button with statistic icon. When clicked, the screen will change from swiping to leaderboard, where snacks will be sorted by score. It will be sorted by the likes/neutral/dislikes ratio. The snacks with most likes (ratio) will be first, if there is 2 equal, they will be sorted by neutral. For example (like/neutral/dislike) snack with 10/6/4 will be on top, second could be 8/8/4 and third 8/6/6. The leaderboard will be shown as a list, where on the left of each item is a small thumbnail of the image, next to it will be 2 rows, first one being title of the snack and second row will be a line devided on 3 colors based on the votes and saying the number and percentage of votes. For the 10/6/4 votes it would be 50% green line saying "50% (10)", then gray line "30% (6)" and then red line "20% (4)". These 3 lines will connect into 1 long line. To make sure people don't vote multiple times, I want to implement login via google authentication. Each unique email will be able to vote on each snack only once. Once on this screen, the button at the top will change to cards icon and after clicking it, it will change the screen back to the swiping. On the second top corder will be user icon that will redirect to google login. After user is logged in, it will change to logout icon that can be clicked and user will be logged out. When swiping without being logged in, alert will be shown saying you need to login with arrow pointing to the login icon instead and not finishing the swiping animation.
+
+It will be mobile only (in desktop web just center the content and set max width). It should be very visually pleasing with nice animations and easy to use.
+
+Images will be AI generated and hosted staticaly inside of the repository. Snacks will be hardcoded, so no need for CMS. They will be mapped with unique identifiers in format "milka_white_chocolate".
+
+This website will run on cloudflare free hosting on domain snaxus.vojtechkudlacek.cz.
+
+To make sure the code quality is good, we want to start by setting up biome.js and vitest in the node.js pnpm repository. We also want to use the minimum amount of libraries - if any library is needed, use it, but don't use stuff that are generaly not needed like lodash.
+
+We want to implement everything in small incremental changes, so we need to generate a list of small tasks that will be needed. This project will be fully implemented by AI agent, so we need to setup the environment the best for the agent to finish it successfully.
+
+Tooling: node.js, pnpm (no npm or yarn), biome.js, vitest
+Frontend: React, TypeScript, Jotai, any ui libraries we need
+Backend: Google Auth, Supabase free tier, Cloudflare free hosting
+
+Setup SPEC.md with app description, stack, features, requirements, etc.
+Setup CLAUDE.md referencing the spec file if needed.
+Setup claude-progress.txt to log progress.
+Setup claude-tasks.txt with all the tasks needed. This will be iterated over via run_project.sh, make sure this script is setup correctly.
+
+Every iteration in code should be tested and linted, add this to CLAUDE.md.
+Commit every completed task with conventional commit in format `<type>: <what was done>` using (`feat`, `fix`, `refactor`, etc), add this to CLAUDE.md. These commits don't need to be pushed, it's local git only. Make sure git is initialized.
+
+What ui library do you recommend?
+
+Ask me clarifying questions first before creating the plan.
