@@ -142,6 +142,12 @@ create policy "Users can insert their own votes"
   on public.votes for insert
   with check (auth.uid() = user_id);
 
+-- Users can update their own votes (required for upsert)
+create policy "Users can update their own votes"
+  on public.votes for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
 -- Users can delete their own votes (for reset feature)
 create policy "Users can delete their own votes"
   on public.votes for delete

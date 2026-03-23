@@ -87,6 +87,11 @@ create policy "Votes are publicly readable"
 create policy "Users can insert their own votes"
   on public.votes for insert with check (auth.uid() = user_id);
 
+create policy "Users can update their own votes"
+  on public.votes for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
 create policy "Users can delete their own votes"
   on public.votes for delete using (auth.uid() = user_id);
 
