@@ -28,8 +28,15 @@ Every task MUST complete ALL of these steps before finishing:
    - Example: `feat: add swipe card component with drag gestures`
 5. **Log:** Append to `claude-progress.txt`: `DONE: <task> — <summary>`
 
+## Biome.js Configuration
+
+- Extends `recommended` preset
+- Semicolons: **always** (must be enforced)
+- Biome config file: `biome.json`
+
 ## Code Conventions
 
+- Always use **semicolons** at the end of statements
 - Use **named exports**, not default exports
 - Use **function declarations** for React components
 - Tailwind for all styling; no inline style objects unless needed for dynamic Framer Motion values

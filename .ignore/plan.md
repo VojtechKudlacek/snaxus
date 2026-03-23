@@ -25,11 +25,12 @@ Agent conventions:
 - Conventional commit format: `<type>: <description>` (feat/fix/refactor/chore/test/docs/style)
 - Code conventions: named exports, file naming, directory structure, `@/` import alias
 - Minimal dependencies rule
+- Biome.js: extends recommended, semicolons always
 
 ### 3. claude-tasks.txt (22 tasks)
 ```
 Initialize pnpm project with Vite React TypeScript scaffold
-Install and configure Biome.js for linting and formatting
+Install and configure Biome.js extending recommended config with semicolons always
 Install and configure Vitest with React Testing Library and jsdom
 Install and configure Tailwind CSS v4 with Vite plugin
 Install and configure shadcn/ui with required dependencies

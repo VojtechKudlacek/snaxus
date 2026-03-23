@@ -1,5 +1,5 @@
 Initialize pnpm project with Vite React TypeScript scaffold
-Install and configure Biome.js for linting and formatting
+Install and configure Biome.js extending recommended config with semicolons always
 Install and configure Vitest with React Testing Library and jsdom
 Install and configure Tailwind CSS v4 with Vite plugin
 Install and configure shadcn/ui with required dependencies
