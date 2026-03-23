@@ -1,4 +1,5 @@
 import { ActionButtons } from "@/components/ActionButtons";
+import { EmptyState } from "@/components/EmptyState";
 import {
   SwipeCard,
   type SwipeCardHandle,
@@ -25,7 +26,7 @@ export function CardStack() {
   };
 
   if (!topSnack) {
-    return null;
+    return <EmptyState />;
   }
 
   return (
