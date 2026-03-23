@@ -3,6 +3,21 @@ set -e
 
 TASKS_FILE="claude-tasks.txt"
 PROGRESS_FILE="claude-progress.txt"
+LOG_FILE="claude-run.log"
+
+# ── Trap for clean shutdown ────────────────────────────────────
+CLAUDE_PID=""
+cleanup() {
+  echo ""
+  echo "⚠  Interrupted — cleaning up..."
+  if [ -n "$CLAUDE_PID" ] && kill -0 "$CLAUDE_PID" 2>/dev/null; then
+    kill "$CLAUDE_PID"
+    wait "$CLAUDE_PID" 2>/dev/null || true
+  fi
+  echo "✋ Stopped."
+  exit 1
+}
+trap cleanup INT TERM
 
 # ── Phase 1: Verify task list exists ──────────────────────────
 if [ ! -f "$TASKS_FILE" ]; then
@@ -13,10 +28,13 @@ fi
 echo "📋 Task list:"
 cat "$TASKS_FILE"
 
-# ── Phase 2: Execute tasks one by one ─────────────────────────
+echo ""
+echo "📝 Logging to: $LOG_FILE"
+echo "   Tail it in another terminal: tail -f $LOG_FILE"
 echo ""
 echo "🚀 Starting execution loop..."
 
+# ── Phase 2: Execute tasks one by one ─────────────────────────
 while IFS= read -r task; do
   # Skip blank lines
   [ -z "$task" ] && continue
@@ -29,8 +47,13 @@ while IFS= read -r task; do
 
   echo ""
   echo "▶  Starting: $task"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] ▶ Starting: $task" >> "$LOG_FILE"
 
-  claude -p "
+  claude \
+    --model claude-sonnet-4-6 \
+    --dangerously-skip-permissions \
+    --effort medium \
+    -p "
     Read CLAUDE.md for project conventions.
     Read $PROGRESS_FILE to understand what has already been built.
 
@@ -54,10 +77,16 @@ while IFS= read -r task; do
        Issues encountered: <any problems hit and how they were resolved, or 'None' if smooth>
 
     Stop after step 6. Do not implement anything else.
-  "
+  " 2>&1 | tee -a "$LOG_FILE" &
+
+  CLAUDE_PID=$!
+  wait "$CLAUDE_PID"
+  CLAUDE_PID=""
 
   echo "✓  Done: $task"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] ✓ Done: $task" >> "$LOG_FILE"
 done < "$TASKS_FILE"
 
 echo ""
 echo "🎉 All tasks complete!"
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] 🎉 All tasks complete!" >> "$LOG_FILE"
