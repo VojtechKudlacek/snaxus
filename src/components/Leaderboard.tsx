@@ -1,5 +1,4 @@
-import { leaderboardAtom } from "@/store/snackStore";
-import { useAtomValue } from "jotai";
+import { useLeaderboard } from "@/hooks/useLeaderboard";
 
 function VoteBar({
   likes,
@@ -55,7 +54,7 @@ function VoteBar({
 }
 
 export function Leaderboard() {
-  const scores = useAtomValue(leaderboardAtom);
+  const { scores } = useLeaderboard();
 
   return (
     <div className="flex flex-col gap-3 px-4 py-4">
