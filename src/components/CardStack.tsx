@@ -57,7 +57,12 @@ export function CardStack() {
   return (
     <div className="relative w-full px-4" data-testid="card-stack">
       <LoginPrompt show={showLoginPrompt} />
-      <SwipeCard key={topSnack.id} snack={topSnack} onVote={handleVote} ref={cardRef} />
+      <SwipeCard
+        key={topSnack.id}
+        snack={topSnack}
+        onVote={handleVote}
+        ref={cardRef}
+      />
       <ActionButtons onSwipe={handleButtonSwipe} />
     </div>
   );
