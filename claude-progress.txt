@@ -1,0 +1,1 @@
+DONE: Initialize pnpm project with Vite React TypeScript scaffold — Created package.json, vite.config.ts, tsconfig files, biome.json, index.html, src/App.tsx, src/App.test.tsx, src/main.tsx, src/index.css, src/vite-env.d.ts, src/test/setup.ts. Build, tests (1 passing), and lint all pass.

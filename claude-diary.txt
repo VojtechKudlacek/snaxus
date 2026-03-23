@@ -2,3 +2,29 @@ Claude Diary
 
 This file is a running log of each task session. Each entry documents what was done, how it was solved, and any issues encountered.
 
+---
+
+## 2026-03-23 — Initialize pnpm project with Vite React TypeScript scaffold
+
+### What I did
+Created the full project scaffold from scratch: package.json, vite.config.ts, tsconfig.json, tsconfig.app.json, tsconfig.node.json, biome.json, index.html, src/main.tsx, src/App.tsx, src/App.test.tsx, src/index.css, src/vite-env.d.ts, src/test/setup.ts.
+
+### How I solved it
+- Used `Write` tool to create all files manually (couldn't use `pnpm create vite` interactively).
+- Used `fileURLToPath` + `import.meta.url` for the `@` alias in vite.config.ts instead of `__dirname` (which is CJS-only).
+- Imported from `vitest/config` instead of `vite` to properly type the `test` field without needing a `/// <reference>` directive (biome's import sorter was moving the directive out of position).
+- Added `@types/node` to dev dependencies to resolve `node:url` module types.
+- Added `types: ["vitest/globals"]` to tsconfig.app.json for test globals (`test`, `expect`).
+- Added `src/vite-env.d.ts` with `/// <reference types="vite/client" />` to resolve CSS import types.
+- Fixed `noNonNullAssertion` biome lint error in main.tsx by guarding the root element lookup with an explicit error throw.
+- Added `.claude` to biome's ignore list to prevent linting of Claude Code's settings files.
+- Added `pnpm.onlyBuiltDependencies` for `@biomejs/biome` and `esbuild` to satisfy pnpm v10's build script gating.
+
+### Issues encountered and how I resolved them
+- `tsc -b` failed: test globals not found — fixed with `types: ["vitest/globals"]` in tsconfig.app.json.
+- `tsc -b` failed: `node:url` and `import.meta.url` not typed — fixed with `@types/node`.
+- `tsc -b` failed: CSS import not typed — fixed with `src/vite-env.d.ts`.
+- `biome check` failed: `extends: ["recommended"]` is not valid in biome 1.x top-level config — removed extends, used `linter.rules.recommended: true` instead.
+- `biome check` failed: `/// <reference types="vitest" />` was reordered by biome's import sorter, breaking the directive — fixed by importing from `vitest/config` instead.
+- `biome check` failed: non-null assertion on `getElementById` — fixed by adding explicit null guard.
+
