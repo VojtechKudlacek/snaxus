@@ -1,7 +1,9 @@
+import { Layout } from "@/components/Layout";
+
 export function App() {
   return (
-    <div>
-      <h1>Snaxus</h1>
-    </div>
+    <Layout>
+      <p>Welcome to Snaxus</p>
+    </Layout>
   );
 }
