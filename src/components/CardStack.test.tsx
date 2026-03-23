@@ -1,5 +1,5 @@
 import { snacks } from "@/data/snacks";
-import { userAtom, votesAtom } from "@/store/snackStore";
+import { userAtom, votesAtom, votesLoadingAtom } from "@/store/snackStore";
 import type { User } from "@supabase/supabase-js";
 import { act, render, screen } from "@testing-library/react";
 import { Provider, createStore } from "jotai";
@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { CardStack } from "./CardStack";
 
 function renderWithStore(store = createStore()) {
+  store.set(votesLoadingAtom, false);
   return render(
     <Provider store={store}>
       <CardStack />

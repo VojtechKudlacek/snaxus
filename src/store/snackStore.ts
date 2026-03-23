@@ -7,6 +7,8 @@ export const userAtom = atom<User | null>(null);
 
 export const votesAtom = atom<Record<string, VoteDirection>>({});
 
+export const votesLoadingAtom = atom<boolean>(true);
+
 export const unvotedSnacksAtom = atom((get) => {
   const votes = get(votesAtom);
   return snacks.filter((snack) => !(snack.id in votes));

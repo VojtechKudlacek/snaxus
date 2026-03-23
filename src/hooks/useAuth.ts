@@ -1,6 +1,6 @@
 import type { VoteDirection } from "@/components/SwipeCard";
 import { supabase } from "@/lib/supabase";
-import { userAtom, votesAtom } from "@/store/snackStore";
+import { userAtom, votesAtom, votesLoadingAtom } from "@/store/snackStore";
 import type { User } from "@supabase/supabase-js";
 import { useSetAtom } from "jotai";
 import { useEffect } from "react";
@@ -8,7 +8,9 @@ import { useEffect } from "react";
 async function loadVotes(
   user: User,
   setVotes: (v: Record<string, VoteDirection>) => void,
+  setLoading: (v: boolean) => void,
 ) {
+  setLoading(true);
   const { data } = await supabase
     .from("votes")
     .select("snack_id, vote_type")
@@ -21,17 +23,23 @@ async function loadVotes(
     }
     setVotes(votes);
   }
+  setLoading(false);
 }
 
 export function useAuth() {
   const setUser = useSetAtom(userAtom);
   const setVotes = useSetAtom(votesAtom);
+  const setVotesLoading = useSetAtom(votesLoadingAtom);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       const user = session?.user ?? null;
       setUser(user);
-      if (user) loadVotes(user, setVotes);
+      if (user) {
+        loadVotes(user, setVotes, setVotesLoading);
+      } else {
+        setVotesLoading(false);
+      }
     });
 
     const {
@@ -39,12 +47,16 @@ export function useAuth() {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       const user = session?.user ?? null;
       setUser(user);
-      if (user) loadVotes(user, setVotes);
-      else setVotes({});
+      if (user) {
+        loadVotes(user, setVotes, setVotesLoading);
+      } else {
+        setVotes({});
+        setVotesLoading(false);
+      }
     });
 
     return () => subscription.unsubscribe();
-  }, [setUser, setVotes]);
+  }, [setUser, setVotes, setVotesLoading]);
 }
 
 export async function signInWithGoogle() {

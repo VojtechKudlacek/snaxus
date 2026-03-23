@@ -7,13 +7,18 @@ import {
   type VoteDirection,
 } from "@/components/SwipeCard";
 import { useVotes } from "@/hooks/useVotes";
-import { unvotedSnacksAtom, userAtom } from "@/store/snackStore";
+import {
+  unvotedSnacksAtom,
+  userAtom,
+  votesLoadingAtom,
+} from "@/store/snackStore";
 import { useAtom, useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 
 export function CardStack() {
   const [unvotedSnacks] = useAtom(unvotedSnacksAtom);
   const user = useAtomValue(userAtom);
+  const votesLoading = useAtomValue(votesLoadingAtom);
   const { submitVote } = useVotes();
   const cardRef = useRef<SwipeCardHandle>(null);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
@@ -49,6 +54,14 @@ export function CardStack() {
     }
     cardRef.current?.swipe(direction);
   };
+
+  if (votesLoading) {
+    return (
+      <div className="relative w-full px-4">
+        <div className="w-full aspect-[3/4] rounded-2xl bg-muted animate-pulse" />
+      </div>
+    );
+  }
 
   if (!topSnack) {
     return <EmptyState />;

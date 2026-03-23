@@ -6,7 +6,7 @@
  */
 
 import { snacks } from "@/data/snacks";
-import { userAtom, votesAtom } from "@/store/snackStore";
+import { userAtom, votesAtom, votesLoadingAtom } from "@/store/snackStore";
 import type { User } from "@supabase/supabase-js";
 import {
   act,
@@ -65,6 +65,7 @@ describe("Card swiping", () => {
   beforeEach(() => {
     store = createStore();
     store.set(userAtom, loggedInUser);
+    store.set(votesLoadingAtom, false);
     vi.clearAllMocks();
   });
 
@@ -133,6 +134,7 @@ describe("Card swiping", () => {
 
   it("shows login prompt when action button is clicked while logged out", async () => {
     const loggedOutStore = createStore(); // userAtom defaults to null
+    loggedOutStore.set(votesLoadingAtom, false);
     renderCardStack(loggedOutStore);
 
     await act(async () => {
@@ -154,6 +156,7 @@ describe("Voting flow", () => {
   beforeEach(() => {
     store = createStore();
     store.set(userAtom, loggedInUser);
+    store.set(votesLoadingAtom, false);
     vi.clearAllMocks();
   });
 
