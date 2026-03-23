@@ -6,14 +6,15 @@ import {
   type SwipeCardHandle,
   type VoteDirection,
 } from "@/components/SwipeCard";
-import { unvotedSnacksAtom, userAtom, votesAtom } from "@/store/snackStore";
-import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { useVotes } from "@/hooks/useVotes";
+import { unvotedSnacksAtom, userAtom } from "@/store/snackStore";
+import { useAtom, useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 
 export function CardStack() {
   const [unvotedSnacks] = useAtom(unvotedSnacksAtom);
-  const setVotes = useSetAtom(votesAtom);
   const user = useAtomValue(userAtom);
+  const { submitVote } = useVotes();
   const cardRef = useRef<SwipeCardHandle>(null);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const dismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -38,7 +39,7 @@ export function CardStack() {
       return;
     }
     if (!topSnack) return;
-    setVotes((prev) => ({ ...prev, [topSnack.id]: direction }));
+    submitVote(topSnack.id, direction);
   };
 
   const handleButtonSwipe = (direction: VoteDirection) => {
