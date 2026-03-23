@@ -1,6 +1,9 @@
 import type { VoteDirection } from "@/components/SwipeCard";
 import { snacks } from "@/data/snacks";
+import type { User } from "@supabase/supabase-js";
 import { atom } from "jotai";
+
+export const userAtom = atom<User | null>(null);
 
 export const votesAtom = atom<Record<string, VoteDirection>>({});
 

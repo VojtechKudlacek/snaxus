@@ -1,12 +1,17 @@
+import { AuthButton } from "@/components/AuthButton";
 import { CardStack } from "@/components/CardStack";
 import { Layout } from "@/components/Layout";
 import { Leaderboard } from "@/components/Leaderboard";
+import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
 
 type View = "cards" | "leaderboard";
 
 export function App() {
+  useAuth();
   const [view, setView] = useState<View>("cards");
+
+  const headerLeft = <AuthButton />;
 
   const toggleButton = (
     <button
@@ -20,7 +25,7 @@ export function App() {
   );
 
   return (
-    <Layout headerRight={toggleButton}>
+    <Layout headerLeft={headerLeft} headerRight={toggleButton}>
       {view === "cards" ? <CardStack /> : <Leaderboard />}
     </Layout>
   );
