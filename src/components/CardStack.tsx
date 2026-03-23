@@ -1,0 +1,31 @@
+import {
+  SwipeCard,
+  type SwipeCardHandle,
+  type VoteDirection,
+} from "@/components/SwipeCard";
+import { unvotedSnacksAtom, votesAtom } from "@/store/snackStore";
+import { useAtom, useSetAtom } from "jotai";
+import { useRef } from "react";
+
+export function CardStack() {
+  const [unvotedSnacks] = useAtom(unvotedSnacksAtom);
+  const setVotes = useSetAtom(votesAtom);
+  const cardRef = useRef<SwipeCardHandle>(null);
+
+  const topSnack = unvotedSnacks[0];
+
+  const handleVote = (direction: VoteDirection) => {
+    if (!topSnack) return;
+    setVotes((prev) => ({ ...prev, [topSnack.id]: direction }));
+  };
+
+  if (!topSnack) {
+    return null;
+  }
+
+  return (
+    <div className="w-full px-4" data-testid="card-stack">
+      <SwipeCard snack={topSnack} onVote={handleVote} ref={cardRef} />
+    </div>
+  );
+}
