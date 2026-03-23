@@ -1,27 +1,51 @@
 import { ActionButtons } from "@/components/ActionButtons";
 import { EmptyState } from "@/components/EmptyState";
+import { LoginPrompt } from "@/components/LoginPrompt";
 import {
   SwipeCard,
   type SwipeCardHandle,
   type VoteDirection,
 } from "@/components/SwipeCard";
-import { unvotedSnacksAtom, votesAtom } from "@/store/snackStore";
-import { useAtom, useSetAtom } from "jotai";
-import { useRef } from "react";
+import { unvotedSnacksAtom, userAtom, votesAtom } from "@/store/snackStore";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { useEffect, useRef, useState } from "react";
 
 export function CardStack() {
   const [unvotedSnacks] = useAtom(unvotedSnacksAtom);
   const setVotes = useSetAtom(votesAtom);
+  const user = useAtomValue(userAtom);
   const cardRef = useRef<SwipeCardHandle>(null);
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  const dismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const topSnack = unvotedSnacks[0];
 
+  useEffect(() => {
+    return () => {
+      if (dismissTimer.current) clearTimeout(dismissTimer.current);
+    };
+  }, []);
+
+  const triggerLoginPrompt = () => {
+    setShowLoginPrompt(true);
+    if (dismissTimer.current) clearTimeout(dismissTimer.current);
+    dismissTimer.current = setTimeout(() => setShowLoginPrompt(false), 2500);
+  };
+
   const handleVote = (direction: VoteDirection) => {
+    if (!user) {
+      triggerLoginPrompt();
+      return;
+    }
     if (!topSnack) return;
     setVotes((prev) => ({ ...prev, [topSnack.id]: direction }));
   };
 
   const handleButtonSwipe = (direction: VoteDirection) => {
+    if (!user) {
+      triggerLoginPrompt();
+      return;
+    }
     cardRef.current?.swipe(direction);
   };
 
@@ -30,7 +54,8 @@ export function CardStack() {
   }
 
   return (
-    <div className="w-full px-4" data-testid="card-stack">
+    <div className="relative w-full px-4" data-testid="card-stack">
+      <LoginPrompt show={showLoginPrompt} />
       <SwipeCard snack={topSnack} onVote={handleVote} ref={cardRef} />
       <ActionButtons onSwipe={handleButtonSwipe} />
     </div>
