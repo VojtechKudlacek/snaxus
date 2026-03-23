@@ -38,3 +38,13 @@ How I solved it: The scaffold task already set up biome.json with `linter.rules.
 
 Issues encountered: None — configuration was already in place from the scaffold task. Note: `extends: ["recommended"]` is not valid in Biome 1.x top-level config; the equivalent is `linter.rules.recommended: true`.
 
+---
+
+=== Install and configure Vitest with React Testing Library and jsdom ===
+
+What I did: Verified Vitest is installed and configured with React Testing Library, jest-dom matchers, and jsdom as the test environment.
+
+How I solved it: The scaffold task already installed vitest, @testing-library/react, @testing-library/jest-dom, and jsdom. vite.config.ts imports from `vitest/config` and sets `test.globals: true`, `test.environment: "jsdom"`, and `test.setupFiles: "./src/test/setup.ts"`. The setup file imports @testing-library/jest-dom to register matchers. App.test.tsx uses render/screen from @testing-library/react. All passes without changes.
+
+Issues encountered: None — the full testing stack was already in place from the scaffold task.
+
