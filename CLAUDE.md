@@ -5,6 +5,7 @@
 - Read **SPEC.md** for full app specification, features, schema, and setup instructions
 - Read **claude-progress.txt** to see what has already been completed
 - Read **claude-tasks.txt** to see the full task list
+- Read **claude-diary.txt** to see detailed notes from previous sessions
 
 ## Commands
 
@@ -27,6 +28,10 @@ Every task MUST complete ALL of these steps before finishing:
    - Types: `feat`, `fix`, `refactor`, `chore`, `test`, `docs`, `style`
    - Example: `feat: add swipe card component with drag gestures`
 5. **Log:** Append to `claude-progress.txt`: `DONE: <task> — <summary>`
+6. **Diary:** Append an entry to `claude-diary.txt` with:
+   - What you did
+   - How you solved it (approach, key decisions)
+   - Issues encountered and how you resolved them (or "None")
 
 ## Biome.js Configuration
 

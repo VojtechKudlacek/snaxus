@@ -43,8 +43,17 @@ while IFS= read -r task; do
     4. Commit with a conventional commit message in the format '<type>: <description>' where type is one of: feat, fix, refactor, chore, test, docs, style. Choose the most appropriate type for this task.
     5. Append this exact line to $PROGRESS_FILE:
        DONE: $task — <one sentence summary of what you did>
+    6. Append a diary entry to claude-diary.txt in this format:
 
-    Stop after step 5. Do not implement anything else.
+       === <task name> ===
+
+       What I did: <brief description of the implementation>
+
+       How I solved it: <approach taken, key decisions made>
+
+       Issues encountered: <any problems hit and how they were resolved, or 'None' if smooth>
+
+    Stop after step 6. Do not implement anything else.
   "
 
   echo "✓  Done: $task"

@@ -1,0 +1,4 @@
+Claude Diary
+
+This file is a running log of each task session. Each entry documents what was done, how it was solved, and any issues encountered.
+
