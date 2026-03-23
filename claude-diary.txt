@@ -28,3 +28,13 @@ Created the full project scaffold from scratch: package.json, vite.config.ts, ts
 - `biome check` failed: `/// <reference types="vitest" />` was reordered by biome's import sorter, breaking the directive — fixed by importing from `vitest/config` instead.
 - `biome check` failed: non-null assertion on `getElementById` — fixed by adding explicit null guard.
 
+---
+
+=== Install and configure Biome.js extending recommended config with semicolons always ===
+
+What I did: Verified Biome.js is installed and correctly configured in biome.json with recommended linting rules and semicolons always enforced.
+
+How I solved it: The scaffold task already set up biome.json with `linter.rules.recommended: true` and `javascript.formatter.semicolons: "always"`. Confirmed build, vitest tests, and biome lint all pass with no errors.
+
+Issues encountered: None — configuration was already in place from the scaffold task. Note: `extends: ["recommended"]` is not valid in Biome 1.x top-level config; the equivalent is `linter.rules.recommended: true`.
+

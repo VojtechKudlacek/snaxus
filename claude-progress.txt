@@ -1,1 +1,2 @@
 DONE: Initialize pnpm project with Vite React TypeScript scaffold — Created package.json, vite.config.ts, tsconfig files, biome.json, index.html, src/App.tsx, src/App.test.tsx, src/main.tsx, src/index.css, src/vite-env.d.ts, src/test/setup.ts. Build, tests (1 passing), and lint all pass.
+DONE: Install and configure Biome.js extending recommended config with semicolons always — Biome.js was already installed and configured in the scaffold task with linter.rules.recommended: true and javascript.formatter.semicolons: "always"; verified build, tests, and lint all pass.
