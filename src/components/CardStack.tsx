@@ -1,3 +1,4 @@
+import { ActionButtons } from "@/components/ActionButtons";
 import {
   SwipeCard,
   type SwipeCardHandle,
@@ -19,6 +20,10 @@ export function CardStack() {
     setVotes((prev) => ({ ...prev, [topSnack.id]: direction }));
   };
 
+  const handleButtonSwipe = (direction: VoteDirection) => {
+    cardRef.current?.swipe(direction);
+  };
+
   if (!topSnack) {
     return null;
   }
@@ -26,6 +31,7 @@ export function CardStack() {
   return (
     <div className="w-full px-4" data-testid="card-stack">
       <SwipeCard snack={topSnack} onVote={handleVote} ref={cardRef} />
+      <ActionButtons onSwipe={handleButtonSwipe} />
     </div>
   );
 }
