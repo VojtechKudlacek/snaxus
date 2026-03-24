@@ -18,7 +18,7 @@ export function App() {
         <div className="relative w-full max-w-[430px]">
           <CardStack />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/70 to-transparent z-20" />
-          <div className="absolute inset-x-0 top-0 z-30 px-6 h-16 flex items-center justify-between">
+          <div className="absolute inset-x-0 top-0 z-30 px-8 h-16 flex items-center justify-between">
             <AuthButton overlay />
             <button
               type="button"
