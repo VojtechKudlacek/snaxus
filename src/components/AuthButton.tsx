@@ -13,7 +13,9 @@ export function AuthButton({ overlay = false }: AuthButtonProps) {
     return (
       <button
         type="button"
-        onClick={signOut}
+        onClick={() => {
+          if (window.confirm("Sign out?")) signOut();
+        }}
         aria-label="Sign out"
         title={`Signed in as ${user.email ?? "user"}`}
         className="w-8 h-8 rounded-full overflow-hidden border border-white/40 hover:opacity-80 transition-opacity"
