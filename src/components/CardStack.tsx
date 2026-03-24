@@ -81,7 +81,7 @@ export function CardStack() {
       <LoginPrompt show={showLoginPrompt} />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/90 to-transparent z-10" />
       <div className="absolute inset-x-0 bottom-10 z-20 flex flex-col gap-4">
-        <h2 className="text-white text-2xl font-bold text-center px-6 drop-shadow-lg">
+        <h2 className="text-white text-2xl font-bold text-center drop-shadow-lg">
           {topSnack.title}
         </h2>
         <ActionButtons onSwipe={handleButtonSwipe} />

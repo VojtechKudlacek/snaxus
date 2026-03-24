@@ -11,7 +11,7 @@ export function ActionButtons({
 }: ActionButtonsProps) {
   return (
     <div
-      className="flex items-center justify-center gap-8 py-4"
+      className="flex items-center justify-center gap-8"
       data-testid="action-buttons"
     >
       <button
