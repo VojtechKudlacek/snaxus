@@ -3,7 +3,7 @@ import { App } from "./App";
 
 test("renders app", () => {
   render(<App />);
-  expect(screen.getByText("Snaxus")).toBeInTheDocument();
+  expect(screen.getByLabelText("Show leaderboard")).toBeInTheDocument();
 });
 
 test("shows card stack view by default", () => {
