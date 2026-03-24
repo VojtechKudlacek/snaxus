@@ -66,12 +66,12 @@ function VoteBar({
 
 function LeaderboardSkeleton() {
   return (
-    <div className="flex flex-col gap-2 px-6 py-4">
+    <div className="flex flex-col gap-3 px-6 py-6">
       {Array.from({ length: 5 }).map((_, i) => (
         <div
           // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton
           key={i}
-          className="flex items-center gap-3 rounded-2xl bg-white/6 p-3 animate-pulse"
+          className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 animate-pulse"
         >
           <div className="h-14 w-14 rounded-xl bg-white/10 shrink-0" />
           <div className="flex flex-1 flex-col gap-2 min-w-0">
@@ -101,11 +101,11 @@ export function Leaderboard() {
   }
 
   return (
-    <div className="flex flex-col gap-2 px-6 py-4 pb-8">
+    <div className="flex flex-col gap-3 px-6 py-6 pb-10">
       {scores.map((snack) => (
         <div
           key={snack.id}
-          className="flex items-center gap-3 rounded-2xl bg-white/6 p-3 transition-colors hover:bg-white/10"
+          className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 transition-colors hover:bg-white/15"
         >
           <img
             src={snack.image}
