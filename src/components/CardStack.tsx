@@ -56,11 +56,7 @@ export function CardStack() {
   };
 
   if (votesLoading) {
-    return (
-      <div className="flex-1 flex flex-col">
-        <div className="flex-1 bg-muted animate-pulse" />
-      </div>
-    );
+    return <div className="absolute inset-0 bg-muted animate-pulse" />;
   }
 
   if (!topSnack) {
@@ -68,7 +64,7 @@ export function CardStack() {
   }
 
   return (
-    <div className="flex-1 flex flex-col" data-testid="card-stack">
+    <div className="absolute inset-0 flex flex-col" data-testid="card-stack">
       <LoginPrompt show={showLoginPrompt} />
       <SwipeCard
         key={topSnack.id}
@@ -76,7 +72,10 @@ export function CardStack() {
         onVote={handleVote}
         ref={cardRef}
       />
-      <ActionButtons onSwipe={handleButtonSwipe} />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/70 to-transparent z-10" />
+      <div className="relative z-20 pb-8">
+        <ActionButtons onSwipe={handleButtonSwipe} />
+      </div>
     </div>
   );
 }

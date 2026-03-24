@@ -2,7 +2,11 @@ import { signInWithGoogle, signOut } from "@/hooks/useAuth";
 import { userAtom } from "@/store/snackStore";
 import { useAtomValue } from "jotai";
 
-export function AuthButton() {
+interface AuthButtonProps {
+  overlay?: boolean;
+}
+
+export function AuthButton({ overlay = false }: AuthButtonProps) {
   const user = useAtomValue(userAtom);
 
   if (user) {
@@ -12,7 +16,7 @@ export function AuthButton() {
         onClick={signOut}
         aria-label="Sign out"
         title={`Signed in as ${user.email ?? "user"}`}
-        className="w-8 h-8 rounded-full overflow-hidden border border-border hover:opacity-80 transition-opacity"
+        className="w-8 h-8 rounded-full overflow-hidden border border-white/40 hover:opacity-80 transition-opacity"
       >
         {user.user_metadata?.avatar_url ? (
           <img
@@ -34,7 +38,7 @@ export function AuthButton() {
       type="button"
       onClick={signInWithGoogle}
       aria-label="Sign in with Google"
-      className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+      className={`text-sm font-medium transition-colors ${overlay ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
     >
       👤
     </button>
