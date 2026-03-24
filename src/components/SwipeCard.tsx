@@ -77,13 +77,7 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-      className="absolute inset-0"
-      data-testid="swipe-card"
-    >
+    <div className="absolute inset-0 animate-fade-in" data-testid="swipe-card">
       <motion.div
         style={{ x, y, rotate }}
         drag
@@ -126,6 +120,6 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
           </span>
         </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
