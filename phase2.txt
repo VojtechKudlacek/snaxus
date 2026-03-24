@@ -1,0 +1,140 @@
+Phase 2 — Post-Automation Fixes & What Should Have Been Specified Upfront
+=========================================================================
+
+This file documents every issue discovered and fixed after the automated
+Phase 1 implementation, and explains what was missing from the original spec
+or task list that caused each gap.
+
+-------------------------------------------------------------------------------
+FIX 1: Missing RLS UPDATE policy for votes upsert
+-------------------------------------------------------------------------------
+What was fixed:
+  Added a "Users can update their own votes" RLS policy to the votes table:
+    create policy "Users can update their own votes"
+      on public.votes for update
+      using (auth.uid() = user_id)
+      with check (auth.uid() = user_id);
+
+Symptom:
+  Swiping a card produced a 403 error: "new row violates row-level security
+  policy (USING expression) for table votes".
+
+Root cause:
+  Supabase upsert internally attempts both INSERT and UPDATE. The original
+  spec only defined INSERT, SELECT, and DELETE policies — no UPDATE policy.
+  Without it, the update path of upsert is blocked by the implicit USING
+  check on the table.
+
+What should have been in SPEC.md:
+  The RLS section should have included the UPDATE policy alongside INSERT, and
+  added a note: "upsert requires both an INSERT and an UPDATE policy — without
+  the UPDATE policy the conflict-resolution path will return a 403."
+
+Updated in: SPEC.md, README.md
+
+-------------------------------------------------------------------------------
+FIX 2: SwipeCard missing key prop — next card never appeared after swipe
+-------------------------------------------------------------------------------
+What was fixed:
+  Added key={topSnack.id} to the SwipeCard element in CardStack.tsx.
+
+Symptom:
+  After swiping a card, the deck appeared empty. No next card was shown.
+
+Root cause:
+  React reused the same SwipeCard component instance when topSnack changed.
+  Framer Motion's animation state (position, controls) is internal to the
+  component. With no key, the component stayed at its off-screen exit
+  position even though it was now rendering a different snack.
+
+What should have been in the task description:
+  "Each SwipeCard must be keyed by snack.id so that React unmounts and
+  remounts a fresh instance — with reset Framer Motion state — for every
+  new top card."
+
+Updated in: src/components/CardStack.tsx
+
+-------------------------------------------------------------------------------
+FIX 3: Votes not persisted across page refreshes
+-------------------------------------------------------------------------------
+What was fixed:
+  On session restore, useAuth now fetches the logged-in user's votes from
+  Supabase and hydrates votesAtom. On sign-out, votesAtom is cleared.
+
+Symptom:
+  Refreshing the page reset all local vote state, allowing the user to
+  vote again on every snack they had already voted on.
+
+Root cause:
+  votesAtom was initialised as {} on every page load. The spec described
+  vote submission (writing to Supabase) but never specified that votes
+  must also be read back from Supabase on load to restore state.
+
+What should have been in SPEC.md:
+  Under Authentication or Voting, a requirement like: "On page load, after
+  the user's session is restored, fetch all of their existing votes from
+  Supabase and populate local vote state. This prevents already-voted snacks
+  from reappearing after a refresh."
+
+Updated in: src/hooks/useAuth.ts, src/store/snackStore.ts
+
+-------------------------------------------------------------------------------
+FIX 4: Flash of first snack card before votes loaded from Supabase
+-------------------------------------------------------------------------------
+What was fixed:
+  Added votesLoadingAtom (boolean, starts true). useAuth sets it to false
+  once votes are fetched (or immediately if there is no session). CardStack
+  renders a pulsing placeholder skeleton instead of the first snack card
+  while votesLoadingAtom is true.
+
+Symptom:
+  For ~500ms after a refresh, Milka (the first snack) was briefly visible
+  before being filtered out once votes were fetched, causing a jarring flash.
+
+Root cause:
+  Direct consequence of FIX 3. Even after the vote-loading logic was added,
+  there was a window between render and fetch completion where unvotedSnacks
+  included all snacks. No loading state existed to cover that window.
+
+What should have been in SPEC.md:
+  "While the app is fetching the user's existing votes on page load, show
+  a loading skeleton in place of the card stack so that already-voted snacks
+  do not flash on screen."
+
+Updated in: src/store/snackStore.ts, src/hooks/useAuth.ts,
+            src/components/CardStack.tsx
+
+-------------------------------------------------------------------------------
+FIX 5: Missing README
+-------------------------------------------------------------------------------
+What was fixed:
+  Created README.md covering: what the app is, tech stack, prerequisites,
+  full local setup (env vars, Supabase OAuth, SQL migration), dev commands,
+  and Cloudflare Pages deployment.
+
+Root cause:
+  README was never listed as a task in claude-tasks.txt and was not mentioned
+  in SPEC.md as a deliverable.
+
+What should have been in the task list:
+  A docs task: "Write README.md with local setup instructions, environment
+  variable configuration, Supabase setup steps, and deployment guide."
+
+-------------------------------------------------------------------------------
+UPCOMING ISSUES TO WATCH FOR
+-------------------------------------------------------------------------------
+The following are known gaps or fragile areas that may surface next:
+
+- Real snack images: all snacks currently use a single placeholder image.
+  Once real images are added, verify aspect ratios and loading performance.
+
+- Email whitelist is hardcoded client-side in useVotes.ts. A malicious user
+  could bypass it. Consider enforcing the whitelist server-side via a
+  Supabase Edge Function or database trigger if security becomes a concern.
+
+- No error UI for "not_allowed" vote errors. Non-whitelisted users who log
+  in with a non-dnanexus email get a silent failure. Should show a message.
+
+- Leaderboard fetches all raw vote rows from Supabase and aggregates
+  client-side. This will degrade at scale. The vote_aggregates view exists
+  in the schema but is not yet used by the leaderboard hook.

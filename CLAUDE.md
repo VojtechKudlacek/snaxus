@@ -6,6 +6,7 @@
 - Read **claude-progress.txt** to see what has already been completed
 - Read **claude-tasks.txt** to see the full task list
 - Read **claude-diary.txt** to see detailed notes from previous sessions
+- Read **phase2.txt** for post-automation fixes, their root causes, and known upcoming issues
 
 ## Commands
 
@@ -32,6 +33,7 @@ Every task MUST complete ALL of these steps before finishing:
    - What you did
    - How you solved it (approach, key decisions)
    - Issues encountered and how you resolved them (or "None")
+7. **Phase2:** If a task fixes a bug or adds something that was missing from the original spec, append an entry to `phase2.txt` under the appropriate section documenting: what was fixed, the symptom, the root cause, and what should have been specified upfront. Also update the "UPCOMING ISSUES" section to remove items that are now resolved and add any new ones discovered.
 
 ## Biome.js Configuration
 
