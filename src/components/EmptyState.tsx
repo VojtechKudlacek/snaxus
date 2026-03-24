@@ -12,15 +12,14 @@ export function EmptyState() {
           All done!
         </h2>
         <p className="text-white/60 text-lg leading-relaxed max-w-xs">
-          You've rated every snack. Check the leaderboard to see what the office thinks.
+          You've rated every snack. Check the leaderboard to see what the office
+          thinks.
         </p>
       </div>
 
       <div className="w-16 h-px bg-white/20" />
 
-      <p className="text-white/30 text-sm">
-        New snacks coming soon
-      </p>
+      <p className="text-white/30 text-sm">New snacks coming soon</p>
     </div>
   );
 }

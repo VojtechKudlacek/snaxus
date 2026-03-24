@@ -10,16 +10,12 @@ describe("EmptyState", () => {
 
   it("renders the subtext", () => {
     render(<EmptyState />);
-    expect(
-      screen.getByText(/You've rated every snack/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/You've rated every snack/)).toBeInTheDocument();
   });
 
   it("renders the trophy emoji", () => {
     render(<EmptyState />);
-    expect(
-      screen.getByRole("img", { name: "trophy" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "trophy" })).toBeInTheDocument();
   });
 
   it("has the correct test id", () => {
