@@ -30,12 +30,13 @@ function renderWithStore(store = createStore()) {
 }
 
 describe("Leaderboard", () => {
-  it("renders all snack titles", async () => {
-    renderWithStore();
+  it("renders only snacks with votes", async () => {
+    const store = createStore();
+    store.set(votesAtom, { [snacks[0].id]: "like" });
+    renderWithStore(store);
     await act(async () => {});
-    for (const snack of snacks) {
-      expect(screen.getByText(snack.title)).toBeInTheDocument();
-    }
+    expect(screen.getByText(snacks[0].title)).toBeInTheDocument();
+    expect(screen.queryByText(snacks[1].title)).not.toBeInTheDocument();
   });
 
   it("does not show rank numbers", async () => {
@@ -45,11 +46,10 @@ describe("Leaderboard", () => {
     expect(screen.queryByText("1")).not.toBeInTheDocument();
   });
 
-  it("shows 'No votes yet' when no snack has been voted on", async () => {
+  it("shows empty list when no snack has been voted on", async () => {
     renderWithStore();
     await act(async () => {});
-    const noVoteLabels = screen.getAllByText("No votes yet");
-    expect(noVoteLabels.length).toBe(snacks.length);
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("places liked snack above disliked snack in ranking", async () => {

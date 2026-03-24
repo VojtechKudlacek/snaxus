@@ -103,28 +103,30 @@ export function Leaderboard() {
 
   return (
     <div className="flex flex-col gap-3 px-4 pt-20 pb-8">
-      {scores.map((snack) => (
-        <div
-          key={snack.id}
-          className="flex items-center gap-4 rounded-2xl bg-neutral-800 p-2 transition-colors hover:bg-neutral-700"
-        >
-          <img
-            src={snack.image}
-            alt={snack.title}
-            className="h-14 w-14 rounded-xl object-cover shrink-0"
-          />
-          <div className="flex flex-1 flex-col gap-1.5 min-w-0">
-            <span className="truncate text-sm font-semibold text-white">
-              {snack.title}
-            </span>
-            <VoteBar
-              likes={snack.likes}
-              dislikes={snack.dislikes}
-              neutrals={snack.neutrals}
+      {scores
+        .filter((s) => s.likes + s.dislikes + s.neutrals > 0)
+        .map((snack) => (
+          <div
+            key={snack.id}
+            className="flex items-center gap-4 rounded-2xl bg-neutral-800 p-2 transition-colors hover:bg-neutral-700"
+          >
+            <img
+              src={snack.image}
+              alt={snack.title}
+              className="h-14 w-14 rounded-xl object-cover shrink-0"
             />
+            <div className="flex flex-1 flex-col gap-1.5 min-w-0">
+              <span className="truncate text-sm font-semibold text-white">
+                {snack.title}
+              </span>
+              <VoteBar
+                likes={snack.likes}
+                dislikes={snack.dislikes}
+                neutrals={snack.neutrals}
+              />
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
 
       {hasVoted && (
         <button

@@ -236,13 +236,13 @@ describe("Leaderboard sorting", () => {
     vi.clearAllMocks();
   });
 
-  it("shows all snacks on the leaderboard", async () => {
+  it("shows only snacks with votes on the leaderboard", async () => {
+    store.set(votesAtom, { [snacks[0].id]: "like" });
     renderLeaderboard(store);
     await act(async () => {});
 
-    for (const snack of snacks) {
-      expect(screen.getByText(snack.title)).toBeInTheDocument();
-    }
+    expect(screen.getByText(snacks[0].title)).toBeInTheDocument();
+    expect(screen.queryByText(snacks[1].title)).not.toBeInTheDocument();
   });
 
   it("places a liked snack above a disliked snack", async () => {
@@ -292,12 +292,11 @@ describe("Leaderboard sorting", () => {
     expect(screen.getByLabelText("1 likes")).toBeInTheDocument();
   });
 
-  it("shows 'No votes yet' for snacks with no votes", async () => {
+  it("shows empty list when no snacks have been voted on", async () => {
     renderLeaderboard(store);
     await act(async () => {});
 
-    const noVoteLabels = screen.getAllByText("No votes yet");
-    expect(noVoteLabels).toHaveLength(snacks.length);
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("updates sort order when an additional vote is cast", async () => {
