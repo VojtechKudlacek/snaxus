@@ -99,7 +99,7 @@ export function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="absolute inset-0 overflow-y-auto pt-16"
+              className="absolute inset-0 overflow-y-auto"
             >
               <Leaderboard />
             </motion.div>
