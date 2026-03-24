@@ -53,7 +53,7 @@ export function App() {
   const [view, setView] = useState<View>("cards");
 
   return (
-    <div className="fixed inset-0 bg-neutral-900 flex justify-center overflow-hidden">
+    <div className="fixed inset-0 bg-stone-950 flex justify-center overflow-hidden">
       <div className="relative w-full max-w-[430px] h-full">
         {/* Shared header — absolutely overlaid on both views */}
         <div className="absolute top-0 left-6 right-6 h-16 flex items-center justify-between z-30">

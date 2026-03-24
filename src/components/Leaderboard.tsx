@@ -16,41 +16,49 @@ function VoteBar({
   if (total === 0) {
     return (
       <div
-        className="h-1.5 w-full rounded-full bg-white/10"
+        className="h-7 w-full rounded-lg bg-white/8 flex items-center px-3"
         aria-label="no votes yet"
-      />
+      >
+        <span className="text-xs text-white/30">No votes yet</span>
+      </div>
     );
   }
 
-  const likePct = (likes / total) * 100;
-  const neutralPct = (neutrals / total) * 100;
-  const dislikePct = (dislikes / total) * 100;
+  const likePct = Math.round((likes / total) * 100);
+  const neutralPct = Math.round((neutrals / total) * 100);
+  const dislikePct = Math.round((dislikes / total) * 100);
 
   return (
     <div
-      className="flex h-1.5 w-full overflow-hidden rounded-full"
+      className="flex h-7 w-full overflow-hidden rounded-lg"
       aria-label="vote bar"
     >
       {likes > 0 && (
         <div
-          className="bg-green-500"
+          className="flex items-center justify-center bg-green-500/70 text-white text-xs font-semibold shrink-0"
           style={{ width: `${likePct}%` }}
           aria-label={`${likes} likes`}
-        />
+        >
+          {likePct >= 18 && `${likePct}% (${likes})`}
+        </div>
       )}
       {neutrals > 0 && (
         <div
-          className="bg-yellow-400"
+          className="flex items-center justify-center bg-yellow-500/70 text-white text-xs font-semibold shrink-0"
           style={{ width: `${neutralPct}%` }}
           aria-label={`${neutrals} neutrals`}
-        />
+        >
+          {neutralPct >= 18 && `${neutralPct}% (${neutrals})`}
+        </div>
       )}
       {dislikes > 0 && (
         <div
-          className="bg-red-400"
+          className="flex items-center justify-center bg-red-500/70 text-white text-xs font-semibold shrink-0"
           style={{ width: `${dislikePct}%` }}
           aria-label={`${dislikes} dislikes`}
-        />
+        >
+          {dislikePct >= 18 && `${dislikePct}% (${dislikes})`}
+        </div>
       )}
     </div>
   );
@@ -58,19 +66,17 @@ function VoteBar({
 
 function LeaderboardSkeleton() {
   return (
-    <div className="flex flex-col gap-2 px-4 py-4">
+    <div className="flex flex-col gap-2 px-5 py-4">
       {Array.from({ length: 5 }).map((_, i) => (
         <div
           // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton
           key={i}
-          className="flex items-center gap-3 rounded-2xl bg-white/8 p-3 animate-pulse"
+          className="flex items-center gap-3 rounded-2xl bg-white/6 p-3 animate-pulse"
         >
-          <div className="w-6 h-4 bg-white/10 rounded" />
           <div className="h-14 w-14 rounded-xl bg-white/10 shrink-0" />
           <div className="flex flex-1 flex-col gap-2 min-w-0">
             <div className="h-4 bg-white/10 rounded w-3/4" />
-            <div className="h-1.5 bg-white/10 rounded-full w-full" />
-            <div className="h-3 bg-white/10 rounded w-1/2" />
+            <div className="h-7 bg-white/10 rounded-lg w-full" />
           </div>
         </div>
       ))}
@@ -95,28 +101,16 @@ export function Leaderboard() {
   }
 
   return (
-    <div className="flex flex-col gap-2 px-4 py-4">
-      {hasVoted && (
-        <button
-          type="button"
-          onClick={handleReset}
-          className="self-end rounded-lg bg-red-500/15 px-3 py-1.5 text-sm font-medium text-red-400 hover:bg-red-500/25 transition-colors"
-        >
-          Reset my votes
-        </button>
-      )}
-      {scores.map((snack, index) => (
+    <div className="flex flex-col gap-2 px-5 py-4 pb-8">
+      {scores.map((snack) => (
         <div
           key={snack.id}
-          className="flex items-center gap-3 rounded-2xl bg-white/8 p-3 transition-colors hover:bg-white/12"
+          className="flex items-center gap-3 rounded-2xl bg-white/6 p-3 transition-colors hover:bg-white/10"
         >
-          <span className="w-6 text-center text-sm font-bold text-white/30">
-            {index + 1}
-          </span>
           <img
             src={snack.image}
             alt={snack.title}
-            className="h-14 w-14 rounded-xl object-cover"
+            className="h-14 w-14 rounded-xl object-cover shrink-0"
           />
           <div className="flex flex-1 flex-col gap-1.5 min-w-0">
             <span className="truncate text-sm font-semibold text-white">
@@ -127,14 +121,19 @@ export function Leaderboard() {
               dislikes={snack.dislikes}
               neutrals={snack.neutrals}
             />
-            <span className="text-xs text-white/40">
-              {snack.likes + snack.dislikes + snack.neutrals === 0
-                ? "No votes yet"
-                : `${snack.likes} like · ${snack.neutrals} meh · ${snack.dislikes} nope`}
-            </span>
           </div>
         </div>
       ))}
+
+      {hasVoted && (
+        <button
+          type="button"
+          onClick={handleReset}
+          className="mt-4 self-center rounded-lg bg-red-500/15 px-4 py-2 text-sm font-medium text-red-400 hover:bg-red-500/25 transition-colors"
+        >
+          Reset my votes
+        </button>
+      )}
     </div>
   );
 }

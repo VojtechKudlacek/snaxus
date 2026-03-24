@@ -38,12 +38,11 @@ describe("Leaderboard", () => {
     }
   });
 
-  it("shows rank numbers 1 through 10", async () => {
+  it("does not show rank numbers", async () => {
     renderWithStore();
     await act(async () => {});
-    for (let i = 1; i <= 10; i++) {
-      expect(screen.getByText(String(i))).toBeInTheDocument();
-    }
+    // rank numbers were removed from the UI
+    expect(screen.queryByText("1")).not.toBeInTheDocument();
   });
 
   it("shows 'No votes yet' when no snack has been voted on", async () => {

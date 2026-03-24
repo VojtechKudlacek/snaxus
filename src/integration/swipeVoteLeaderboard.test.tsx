@@ -288,8 +288,8 @@ describe("Leaderboard sorting", () => {
     renderLeaderboard(store);
     await act(async () => {});
 
-    // The liked snack should show "1 like · 0 meh · 0 nope"
-    expect(screen.getByText("1 like · 0 meh · 0 nope")).toBeInTheDocument();
+    // The liked snack should show "100% (1)" inside the vote bar
+    expect(screen.getByLabelText("1 likes")).toBeInTheDocument();
   });
 
   it("shows 'No votes yet' for snacks with no votes", async () => {
