@@ -42,23 +42,12 @@ function CardsIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect
-        x="8.5"
-        y="3"
-        width="7"
-        height="11"
-        rx="1.5"
-        transform="rotate(-22 12 22)"
-      />
-      <rect x="8.5" y="3" width="7" height="11" rx="1.5" />
-      <rect
-        x="8.5"
-        y="3"
-        width="7"
-        height="11"
-        rx="1.5"
-        transform="rotate(22 12 22)"
-      />
+      {/* back card — no fill, full outline visible */}
+      <rect x="1" y="2" width="14" height="18" rx="2" />
+      {/* middle card — filled to mask back card, only peeking edges visible */}
+      <rect x="4.5" y="4" width="14" height="18" rx="2" fill="#1c1917" />
+      {/* front card — filled to mask middle card */}
+      <rect x="8" y="6" width="14" height="18" rx="2" fill="#1c1917" />
     </svg>
   );
 }
