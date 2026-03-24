@@ -65,6 +65,13 @@ export function CardStack() {
 
   return (
     <div className="absolute inset-0" data-testid="card-stack">
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          src={topSnack.image}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl brightness-50"
+        />
+      </div>
       <SwipeCard
         key={topSnack.id}
         snack={topSnack}

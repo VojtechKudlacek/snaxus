@@ -14,7 +14,7 @@ export function App() {
 
   if (view === "cards") {
     return (
-      <div className="fixed inset-0 bg-black flex justify-center overflow-hidden">
+      <div className="fixed inset-0 bg-neutral-900 flex justify-center overflow-hidden">
         <div className="relative w-full max-w-[430px]">
           <CardStack />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/70 to-transparent z-20" />
