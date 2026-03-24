@@ -64,16 +64,16 @@ export function CardStack() {
   }
 
   return (
-    <div className="absolute inset-0 flex flex-col" data-testid="card-stack">
-      <LoginPrompt show={showLoginPrompt} />
+    <div className="absolute inset-0" data-testid="card-stack">
       <SwipeCard
         key={topSnack.id}
         snack={topSnack}
         onVote={handleVote}
         ref={cardRef}
       />
+      <LoginPrompt show={showLoginPrompt} />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/70 to-transparent z-10" />
-      <div className="relative z-20 pb-8">
+      <div className="absolute inset-x-0 bottom-0 z-20 pb-8">
         <ActionButtons onSwipe={handleButtonSwipe} />
       </div>
     </div>
