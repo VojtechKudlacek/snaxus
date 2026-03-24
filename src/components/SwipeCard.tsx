@@ -95,7 +95,7 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
 
       <motion.div
         style={{ opacity: likeOpacity }}
-        className="absolute inset-0 flex items-center justify-start pt-32 px-8 z-10 pointer-events-none"
+        className="absolute inset-0 flex items-start justify-start pt-[25%] px-8 z-10 pointer-events-none"
       >
         <span className="text-8xl font-black uppercase tracking-widest text-green-500 border-[6px] border-green-500 rounded-xl px-5 py-2 -rotate-12">
           LIKE
@@ -104,7 +104,7 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
 
       <motion.div
         style={{ opacity: dislikeOpacity }}
-        className="absolute inset-0 flex items-center justify-end pt-32 px-8 z-10 pointer-events-none"
+        className="absolute inset-0 flex items-start justify-end pt-[25%] px-8 z-10 pointer-events-none"
       >
         <span className="text-8xl font-black uppercase tracking-widest text-red-500 border-[6px] border-red-500 rounded-xl px-5 py-2 rotate-12">
           NOPE
@@ -113,7 +113,7 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
 
       <motion.div
         style={{ opacity: neutralOpacity }}
-        className="absolute inset-0 flex items-center justify-center pt-32 z-10 pointer-events-none"
+        className="absolute inset-0 flex items-start justify-center pt-[25%] z-10 pointer-events-none"
       >
         <span className="text-8xl font-black uppercase tracking-widest text-gray-400 border-[6px] border-gray-400 rounded-xl px-5 py-2">
           MEH
