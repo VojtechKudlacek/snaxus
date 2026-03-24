@@ -54,8 +54,9 @@ export function App() {
 
   return (
     <div className="fixed inset-0 bg-neutral-900 flex justify-center overflow-hidden">
-      <div className="relative w-full max-w-[430px] flex flex-col">
-        <div className="shrink-0 h-16 flex items-center justify-between px-6 z-30">
+      <div className="relative w-full max-w-[430px] h-full">
+        {/* Shared header — absolutely overlaid on both views */}
+        <div className="absolute top-0 left-6 right-6 h-16 flex items-center justify-between z-30">
           <AuthButton overlay />
           {view === "cards" ? (
             <button
@@ -78,34 +79,32 @@ export function App() {
           )}
         </div>
 
-        <div className="flex-1 relative overflow-hidden">
-          <AnimatePresence mode="wait" initial={false}>
-            {view === "cards" ? (
-              <motion.div
-                key="cards"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                className="absolute inset-0"
-              >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/60 to-transparent z-20" />
-                <CardStack />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="leaderboard"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                className="absolute inset-0 overflow-y-auto"
-              >
-                <Leaderboard />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          {view === "cards" ? (
+            <motion.div
+              key="cards"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className="absolute inset-0"
+            >
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/70 to-transparent z-20" />
+              <CardStack />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="leaderboard"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className="absolute inset-0 overflow-y-auto pt-16"
+            >
+              <Leaderboard />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
