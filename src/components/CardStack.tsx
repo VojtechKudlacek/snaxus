@@ -57,7 +57,7 @@ export function CardStack() {
     dismissTimer.current = setTimeout(() => {
       setVoteFeedback(null);
       submitVote(snackId, direction);
-    }, 500);
+    }, 350);
   };
 
   const handleButtonSwipe = (direction: VoteDirection) => {
@@ -100,7 +100,7 @@ export function CardStack() {
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.1 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
+            transition={{ duration: 0.1, ease: "easeOut" }}
             className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none"
           >
             <span

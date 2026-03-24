@@ -129,7 +129,7 @@ a,
 }
 
 .animate-fade-in {
-  animation: fade-in 0.3s ease-out forwards;
+  animation: fade-in 0.2s ease-out forwards;
 }
 
 @keyframes skeleton-pulse {

@@ -47,7 +47,7 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
 
     await controls.start({
       ...exitAnimation,
-      transition: { duration: 0.35, ease: "easeOut" },
+      transition: { duration: 0.22, ease: "easeOut" },
     });
     onVote(direction);
   };
