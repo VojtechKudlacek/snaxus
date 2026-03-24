@@ -73,7 +73,7 @@ export function CardStack() {
       />
       <LoginPrompt show={showLoginPrompt} />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/70 to-transparent z-10" />
-      <div className="absolute inset-x-0 bottom-0 z-20 pb-16">
+      <div className="absolute inset-x-0 bottom-10 z-20">
         <ActionButtons onSwipe={handleButtonSwipe} />
       </div>
     </div>
