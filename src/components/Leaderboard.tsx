@@ -71,7 +71,7 @@ function LeaderboardSkeleton() {
         <div
           // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton
           key={i}
-          className="flex items-center gap-4 rounded-2xl bg-neutral-800 p-4 animate-pulse"
+          className="flex items-center gap-4 rounded-2xl bg-neutral-800 p-2 animate-pulse"
         >
           <div className="h-14 w-14 rounded-xl bg-neutral-700 shrink-0" />
           <div className="flex flex-1 flex-col gap-2 min-w-0">
@@ -92,6 +92,7 @@ export function Leaderboard() {
   const hasVoted = user !== null && Object.keys(votes).length > 0;
 
   const handleReset = async () => {
+    if (!window.confirm("Reset all your votes?")) return;
     await resetVotes();
     await refetch();
   };
@@ -105,7 +106,7 @@ export function Leaderboard() {
       {scores.map((snack) => (
         <div
           key={snack.id}
-          className="flex items-center gap-4 rounded-2xl bg-neutral-800 p-4 transition-colors hover:bg-neutral-700"
+          className="flex items-center gap-4 rounded-2xl bg-neutral-800 p-2 transition-colors hover:bg-neutral-700"
         >
           <img
             src={snack.image}

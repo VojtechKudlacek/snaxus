@@ -108,6 +108,7 @@ describe("Leaderboard", () => {
   });
 
   it("clears votes when reset button is clicked", async () => {
+    vi.spyOn(window, "confirm").mockReturnValue(true);
     const store = createStore();
     store.set(userAtom, fakeUser);
     store.set(votesAtom, { [snacks[0].id]: "like" });
