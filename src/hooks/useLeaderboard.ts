@@ -39,10 +39,14 @@ function aggregateRows(rows: VoteRow[]): SnackScore[] {
       };
     })
     .sort((a, b) => {
-      const aEmpty = a.likes + a.dislikes + a.neutrals === 0 ? 1 : 0;
-      const bEmpty = b.likes + b.dislikes + b.neutrals === 0 ? 1 : 0;
-      if (aEmpty !== bEmpty) return aEmpty - bEmpty;
-      return b.total - a.total || b.likes - a.likes;
+      const aTotal = a.likes + a.dislikes + a.neutrals;
+      const bTotal = b.likes + b.dislikes + b.neutrals;
+      if (aTotal === 0 && bTotal === 0) return 0;
+      if (aTotal === 0) return 1;
+      if (bTotal === 0) return -1;
+      const likePctDiff = b.likes / bTotal - a.likes / aTotal;
+      if (likePctDiff !== 0) return likePctDiff;
+      return b.neutrals / bTotal - a.neutrals / aTotal;
     });
 }
 
