@@ -84,7 +84,7 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
       dragElastic={1}
       onDragEnd={handleDragEnd}
       animate={controls}
-      className="absolute inset-0 select-none cursor-grab active:cursor-grabbing overflow-hidden"
+      className="absolute inset-0 select-none cursor-grab active:cursor-grabbing overflow-hidden rounded-3xl"
       data-testid="swipe-card"
     >
       <img
