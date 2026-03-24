@@ -25,6 +25,7 @@ function renderWithStore(
 describe("AuthButton", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
   });
 
   it("shows sign-in button when user is not logged in", () => {
