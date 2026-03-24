@@ -11,9 +11,9 @@ const mockSnack: Snack = {
 };
 
 describe("SwipeCard", () => {
-  it("renders snack title", () => {
+  it("renders snack image", () => {
     render(<SwipeCard snack={mockSnack} onVote={vi.fn()} />);
-    expect(screen.getByText("Test Snack")).toBeInTheDocument();
+    expect(screen.getByAltText("Test Snack")).toBeInTheDocument();
   });
 
   it("renders snack image with correct alt text", () => {
