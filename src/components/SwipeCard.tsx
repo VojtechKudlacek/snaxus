@@ -6,7 +6,7 @@ import {
   useMotionValue,
   useTransform,
 } from "framer-motion";
-import { type Ref, useImperativeHandle, useRef } from "react";
+import { type Ref, useEffect, useImperativeHandle, useRef } from "react";
 
 export type VoteDirection = "like" | "dislike" | "neutral";
 
@@ -33,6 +33,13 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
   const likeOpacity = useTransform(x, [0, DRAG_THRESHOLD_X], [0, 1]);
   const dislikeOpacity = useTransform(x, [-DRAG_THRESHOLD_X, 0], [1, 0]);
   const neutralOpacity = useTransform(y, [DRAG_THRESHOLD_Y, 0], [1, 0]);
+
+  useEffect(() => {
+    controls.start({
+      opacity: 1,
+      transition: { duration: 0.25, ease: "easeOut" },
+    });
+  }, [controls]);
 
   const triggerVote = async (direction: VoteDirection): Promise<void> => {
     if (isAnimatingRef.current) return;
@@ -83,6 +90,7 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
       dragElastic={1}
       onDragEnd={handleDragEnd}
+      initial={{ opacity: 0 }}
       animate={controls}
       className="absolute inset-0 select-none cursor-grab active:cursor-grabbing overflow-hidden rounded-3xl"
       data-testid="swipe-card"
@@ -119,7 +127,6 @@ export function SwipeCard({ snack, onVote, ref }: SwipeCardProps) {
           MEH
         </span>
       </motion.div>
-
     </motion.div>
   );
 }
