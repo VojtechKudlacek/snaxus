@@ -18,23 +18,20 @@ export function App() {
         <div className="relative w-full max-w-[430px]">
           <CardStack />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/70 to-transparent z-20" />
-          <div className="absolute inset-x-0 top-0 z-30 px-4 h-14 flex items-center justify-between">
-            <div className="w-10 flex justify-start">
-              <AuthButton overlay />
-            </div>
-            <h1 className="text-xl font-bold tracking-tight text-white">
-              Snaxus
-            </h1>
-            <div className="w-10 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setView("leaderboard")}
-                className="text-sm font-medium text-white/70 hover:text-white transition-colors"
-                aria-label="Show leaderboard"
-              >
-                🏆
-              </button>
-            </div>
+          <div className="absolute inset-x-0 top-0 z-30 px-6 h-16 flex items-center justify-between">
+            <AuthButton overlay />
+            <button
+              type="button"
+              onClick={() => setView("leaderboard")}
+              className="text-white/70 hover:text-white transition-colors"
+              aria-label="Show leaderboard"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -48,10 +45,13 @@ export function App() {
         <button
           type="button"
           onClick={() => setView("cards")}
-          className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          className="text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Show cards"
         >
-          🃏
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
         </button>
       }
     >
