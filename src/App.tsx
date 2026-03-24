@@ -42,8 +42,9 @@ function CardsIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect x="2" y="5" width="20" height="14" rx="2" />
-      <line x1="2" y1="10" x2="22" y2="10" />
+      <rect x="2" y="6" width="14" height="16" rx="2" />
+      <rect x="4" y="4" width="14" height="16" rx="2" />
+      <rect x="6" y="2" width="14" height="16" rx="2" />
     </svg>
   );
 }
