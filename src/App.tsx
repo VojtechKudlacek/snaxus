@@ -37,14 +37,28 @@ function CardsIcon() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect x="2" y="6" width="14" height="16" rx="2" />
-      <rect x="4" y="4" width="14" height="16" rx="2" />
-      <rect x="6" y="2" width="14" height="16" rx="2" />
+      <rect
+        x="8.5"
+        y="3"
+        width="7"
+        height="11"
+        rx="1.5"
+        transform="rotate(-22 12 22)"
+      />
+      <rect x="8.5" y="3" width="7" height="11" rx="1.5" />
+      <rect
+        x="8.5"
+        y="3"
+        width="7"
+        height="11"
+        rx="1.5"
+        transform="rotate(22 12 22)"
+      />
     </svg>
   );
 }
