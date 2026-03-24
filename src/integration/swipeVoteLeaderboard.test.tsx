@@ -166,7 +166,7 @@ describe("Voting flow", () => {
 
     await act(async () => {
       fireEvent.click(screen.getByLabelText("Like"));
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
     });
 
     expect(supabase.from).toHaveBeenCalledWith("votes");
@@ -192,9 +192,9 @@ describe("Voting flow", () => {
     renderCardStack(store);
 
     fireEvent.click(screen.getByLabelText("Like"));
-    // Let the click + animation start but NOT the upsert resolve
+    // Wait for animation + feedback delay, but NOT for upsert to resolve
     await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
     });
 
     // Vote should already be in the store (optimistic)
@@ -214,7 +214,7 @@ describe("Voting flow", () => {
 
     await act(async () => {
       fireEvent.click(screen.getByLabelText("Like"));
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
     });
 
     // Vote should be rolled back
