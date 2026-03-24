@@ -5,20 +5,20 @@ import { EmptyState } from "./EmptyState";
 describe("EmptyState", () => {
   it("renders the heading", () => {
     render(<EmptyState />);
-    expect(screen.getByText("You've voted on everything!")).toBeInTheDocument();
+    expect(screen.getByText("All done!")).toBeInTheDocument();
   });
 
   it("renders the subtext", () => {
     render(<EmptyState />);
     expect(
-      screen.getByText("Check the leaderboard to see the results."),
+      screen.getByText(/You've rated every snack/),
     ).toBeInTheDocument();
   });
 
-  it("renders the party popper emoji", () => {
+  it("renders the trophy emoji", () => {
     render(<EmptyState />);
     expect(
-      screen.getByRole("img", { name: "party popper" }),
+      screen.getByRole("img", { name: "trophy" }),
     ).toBeInTheDocument();
   });
 
