@@ -121,6 +121,105 @@ What should have been in the task list:
   variable configuration, Supabase setup steps, and deployment guide."
 
 -------------------------------------------------------------------------------
+FIX 6: Card image not filling full screen — fixed aspect ratio constrained it
+-------------------------------------------------------------------------------
+What was fixed:
+  Removed `aspect-[3/4]` from SwipeCard and replaced with `flex-1`, then
+  later changed to `absolute inset-0` so the card truly fills the container.
+  CardStack wrapper changed from a padded flex column to `absolute inset-0`.
+  Layout's <main> padding removed; Leaderboard retains its own px-4 py-4.
+
+Symptom:
+  The card rendered as a fixed 3:4 rectangle with visible background padding
+  around it instead of edge-to-edge.
+
+Root cause:
+  SPEC.md described a "mobile-first" layout but never explicitly stated that
+  the card should fill the full viewport. The `aspect-[3/4]` class was a
+  reasonable default for a card UI but wrong for a full-bleed experience.
+
+What should have been in SPEC.md:
+  "The card fills the entire screen — no padding, no border radius, no fixed
+  aspect ratio. The image is full-bleed from edge to edge."
+
+Updated in: src/components/SwipeCard.tsx, src/components/CardStack.tsx,
+            src/components/Layout.tsx
+
+-------------------------------------------------------------------------------
+FIX 7: Header and action buttons not overlaying the image
+-------------------------------------------------------------------------------
+What was fixed:
+  Restructured App.tsx to use two separate rendering paths. Card view uses
+  `fixed inset-0` with the card as background and the header + buttons as
+  absolutely positioned overlays with gradient backdrops. Leaderboard view
+  keeps the original Layout component.
+  - Top gradient: `from-black/70 to-transparent` fading downward
+  - Bottom gradient: `from-black/70 to-transparent` fading upward
+  Both gradients cover ~40% of screen height, meeting at a transparent center.
+
+Symptom:
+  The sticky header and action buttons sat outside the card in normal document
+  flow, leaving a white header bar above and a white button bar below the image.
+
+Root cause:
+  SPEC.md described the layout as header + card + buttons stacked vertically,
+  which the agent implemented literally. The intent of "full-screen card" was
+  never stated to mean the header and buttons should float over it.
+
+What should have been in SPEC.md:
+  "The header and action buttons overlay the card image. A gradient fades from
+  black at the top/bottom edges to fully transparent at the center so both
+  the overlaid controls and the image beneath are readable."
+
+Updated in: src/App.tsx, src/components/CardStack.tsx,
+            src/components/AuthButton.tsx
+
+-------------------------------------------------------------------------------
+FIX 8: Action button backgrounds were white, not transparent
+-------------------------------------------------------------------------------
+What was fixed:
+  Changed all three action buttons from `bg-white` to `bg-transparent` with
+  colored borders matching the icon color. Hover states use a translucent
+  tint (`hover:bg-*-400/20`) instead of a solid light fill.
+
+Symptom:
+  White circle buttons looked out of place floating over the full-bleed image.
+
+Root cause:
+  SPEC.md described buttons with colored icons but did not specify whether the
+  background should be solid or transparent. Solid white is a safe default for
+  a card-on-white-background design, but wrong for a full-bleed overlay design.
+
+What should have been in SPEC.md:
+  "Action buttons have transparent backgrounds with colored borders and icons
+  matching the vote type color (green/gray/red)."
+
+Updated in: src/components/ActionButtons.tsx
+
+-------------------------------------------------------------------------------
+FIX 9: Action buttons too small and flush with the bottom edge
+-------------------------------------------------------------------------------
+What was fixed:
+  Increased like/dislike buttons from w-14 h-14 to w-18 h-18, meh from w-12
+  to w-14. Added pb-16 to the absolute button wrapper in CardStack so buttons
+  sit 64px off the bottom of the screen.
+
+Symptom:
+  Buttons were small and sat at the very bottom edge of the screen, making
+  them hard to tap and visually cramped.
+
+Root cause:
+  Original sizes were designed for a card-in-a-box layout with surrounding
+  whitespace providing visual breathing room. Full-screen layout requires
+  larger tap targets and explicit bottom clearance.
+
+What should have been in SPEC.md:
+  Button sizes and bottom clearance specified for the full-bleed layout,
+  e.g. "buttons are at least 72px, sitting 64px above the bottom edge."
+
+Updated in: src/components/ActionButtons.tsx, src/components/CardStack.tsx
+
+-------------------------------------------------------------------------------
 UPCOMING ISSUES TO WATCH FOR
 -------------------------------------------------------------------------------
 The following are known gaps or fragile areas that may surface next:

@@ -3,10 +3,7 @@
 ## Project Reference
 
 - Read **SPEC.md** for full app specification, features, schema, and setup instructions
-- Read **claude-progress.txt** to see what has already been completed
-- Read **claude-tasks.txt** to see the full task list
-- Read **claude-diary.txt** to see detailed notes from previous sessions
-- Read **phase2.txt** for post-automation fixes, their root causes, and known upcoming issues
+- Read **phase2.txt** for every post-automation fix, its root cause, and known upcoming issues
 
 ## Commands
 
@@ -28,12 +25,12 @@ Every task MUST complete ALL of these steps before finishing:
 4. **Commit:** Use conventional commit format `<type>: <what was done>`
    - Types: `feat`, `fix`, `refactor`, `chore`, `test`, `docs`, `style`
    - Example: `feat: add swipe card component with drag gestures`
-5. **Log:** Append to `claude-progress.txt`: `DONE: <task> — <summary>`
-6. **Diary:** Append an entry to `claude-diary.txt` with:
-   - What you did
-   - How you solved it (approach, key decisions)
-   - Issues encountered and how you resolved them (or "None")
-7. **Phase2:** If a task fixes a bug or adds something that was missing from the original spec, append an entry to `phase2.txt` under the appropriate section documenting: what was fixed, the symptom, the root cause, and what should have been specified upfront. Also update the "UPCOMING ISSUES" section to remove items that are now resolved and add any new ones discovered.
+5. **Phase2:** After EVERY task, append an entry to `phase2.txt` documenting:
+   - What was changed and in which files
+   - The symptom that prompted the change
+   - The root cause
+   - What should have been specified upfront to avoid it
+   Also update the "UPCOMING ISSUES" section: remove items now resolved, add any new ones discovered.
 
 ## Biome.js Configuration
 
