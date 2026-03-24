@@ -60,6 +60,7 @@ export function App() {
     <div className="fixed inset-0 bg-stone-900 flex justify-center overflow-hidden">
       <div className="relative w-full max-w-[430px] h-full">
         {/* Shared header — absolutely overlaid on both views */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent z-20" />
         <div className="absolute top-0 left-6 right-6 h-16 flex items-center justify-between z-30">
           <AuthButton overlay />
           {view === "cards" ? (
