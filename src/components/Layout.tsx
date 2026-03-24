@@ -16,7 +16,7 @@ export function Layout({ children, headerLeft, headerRight }: LayoutProps) {
           <div className="w-10 flex justify-end">{headerRight}</div>
         </div>
       </header>
-      <main className="flex-1 flex flex-col mx-auto w-full max-w-[430px] px-4 py-6 bg-background shadow-[0_0_40px_0_oklch(0_0_0/0.06)]">
+      <main className="flex-1 flex flex-col mx-auto w-full max-w-[430px] bg-background shadow-[0_0_40px_0_oklch(0_0_0/0.06)]">
         {children}
       </main>
     </div>

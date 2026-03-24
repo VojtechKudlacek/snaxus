@@ -57,8 +57,8 @@ export function CardStack() {
 
   if (votesLoading) {
     return (
-      <div className="relative w-full px-4">
-        <div className="w-full aspect-[3/4] rounded-2xl bg-muted animate-pulse" />
+      <div className="flex-1 flex flex-col">
+        <div className="flex-1 bg-muted animate-pulse" />
       </div>
     );
   }
@@ -68,7 +68,7 @@ export function CardStack() {
   }
 
   return (
-    <div className="relative w-full px-4" data-testid="card-stack">
+    <div className="flex-1 flex flex-col" data-testid="card-stack">
       <LoginPrompt show={showLoginPrompt} />
       <SwipeCard
         key={topSnack.id}
