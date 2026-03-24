@@ -85,6 +85,23 @@ describe("useLeaderboard", () => {
     expect(top.total).toBe(2);
   });
 
+  it("places snacks with no votes after snacks with votes", async () => {
+    mockSelect.mockResolvedValue({
+      data: [{ snack_id: snacks[1].id, vote_type: "like" }],
+      error: null,
+    });
+
+    const { result } = renderHook(() => useLeaderboard(), {
+      wrapper: makeWrapper(store),
+    });
+
+    await act(async () => {});
+    const positions = result.current.scores.map((s) => s.id);
+    const votedIndex = positions.indexOf(snacks[1].id);
+    const unvotedIndex = positions.indexOf(snacks[0].id);
+    expect(votedIndex).toBeLessThan(unvotedIndex);
+  });
+
   it("places higher-scored snack first when using Supabase data", async () => {
     mockSelect.mockResolvedValue({
       data: [

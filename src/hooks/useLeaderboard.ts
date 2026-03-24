@@ -38,7 +38,12 @@ function aggregateRows(rows: VoteRow[]): SnackScore[] {
         total: likes - dislikes,
       };
     })
-    .sort((a, b) => b.total - a.total || b.likes - a.likes);
+    .sort((a, b) => {
+      const aEmpty = a.likes + a.dislikes + a.neutrals === 0 ? 1 : 0;
+      const bEmpty = b.likes + b.dislikes + b.neutrals === 0 ? 1 : 0;
+      if (aEmpty !== bEmpty) return aEmpty - bEmpty;
+      return b.total - a.total || b.likes - a.likes;
+    });
 }
 
 export function useLeaderboard() {
