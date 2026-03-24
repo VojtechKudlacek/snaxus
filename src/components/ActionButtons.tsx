@@ -19,7 +19,7 @@ export function ActionButtons({
         aria-label="Dislike"
         disabled={disabled}
         onClick={() => onSwipe("dislike")}
-        className="w-14 h-14 rounded-full bg-white border-2 border-red-400 text-red-500 text-2xl flex items-center justify-center shadow-md hover:bg-red-50 active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-14 h-14 rounded-full bg-transparent border-2 border-red-400 text-red-400 text-2xl flex items-center justify-center shadow-md hover:bg-red-400/20 active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
         data-testid="btn-dislike"
       >
         ✕
@@ -30,7 +30,7 @@ export function ActionButtons({
         aria-label="Meh"
         disabled={disabled}
         onClick={() => onSwipe("neutral")}
-        className="w-12 h-12 rounded-full bg-white border-2 border-gray-400 text-gray-500 text-xl flex items-center justify-center shadow-md hover:bg-gray-50 active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-12 h-12 rounded-full bg-transparent border-2 border-gray-400 text-gray-300 text-xl flex items-center justify-center shadow-md hover:bg-gray-400/20 active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
         data-testid="btn-neutral"
       >
         —
@@ -41,7 +41,7 @@ export function ActionButtons({
         aria-label="Like"
         disabled={disabled}
         onClick={() => onSwipe("like")}
-        className="w-14 h-14 rounded-full bg-white border-2 border-green-400 text-green-500 text-2xl flex items-center justify-center shadow-md hover:bg-green-50 active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-14 h-14 rounded-full bg-transparent border-2 border-green-400 text-green-400 text-2xl flex items-center justify-center shadow-md hover:bg-green-400/20 active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
         data-testid="btn-like"
       >
         ♥
